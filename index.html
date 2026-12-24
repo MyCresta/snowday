@@ -1,1 +1,31 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Snowday</title><body style="background:#1d2b52;color:#fff;font:700 24px sans-serif;display:grid;place-items:center;height:90vh">Snowday is being built. Come back soon!
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Snowday</title>
+<meta name="description" content="Three winter party games for everyone's phone. No app needed.">
+<meta name="theme-color" content="#1b2a52">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Snowday">
+<meta property="og:description" content="Come and play! Three winter party games, right in your phone's browser.">
+<meta property="og:image" content="https://mycresta.github.io/snowday/share.png">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/lilita.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="flakes" aria-hidden="true"></canvas>
+<div class="hills" aria-hidden="true"></div>
+<main id="app"></main>
+<div id="game" hidden></div>
+<div id="chrome"></div>
+<div id="net" hidden></div>
+<div id="modal" hidden></div>
+<noscript>Snowday needs JavaScript.</noscript>
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
