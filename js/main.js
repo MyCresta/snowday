@@ -1,12 +1,13 @@
-import { L, setLang } from './i18n.js';
-import { HostNet, GuestNet } from './net.js';
-import { Room, HATS } from './room.js';
-import { sfx, unlock, toggleMute, muted } from './audio.js';
-import { esc, faceImg } from './ui/art.js';
-import { SnowballUI } from './ui/snowball.js';
-import { WorkshopUI } from './ui/workshop.js';
-import { GrinchUI, tree } from './ui/grinch.js';
-import qrcode from '../vendor/qrcode.mjs';
+import { L, setLang } from './i18n.js?v=2';
+import { VERSION } from './config.js?v=2';
+import { HostNet, GuestNet } from './net.js?v=2';
+import { Room, HATS } from './room.js?v=2';
+import { sfx, unlock, toggleMute, muted } from './audio.js?v=2';
+import { esc, faceImg } from './ui/art.js?v=2';
+import { SnowballUI } from './ui/snowball.js?v=2';
+import { WorkshopUI, SHOUT, LISTEN } from './ui/workshop.js?v=2';
+import { GrinchUI, tree } from './ui/grinch.js?v=2';
+import qrcode from '../vendor/qrcode.mjs?v=2';
 
 const UIS = { snowball: SnowballUI, workshop: WorkshopUI, grinch: GrinchUI };
 const $ = s => document.querySelector(s), root = $('#app'), stage = $('#game'), chrome = $('#chrome'), netEl = $('#net'), modal = $('#modal');
@@ -52,13 +53,13 @@ function people(r) {
 function lobby(r) {
   const n = r.players.filter(p => p.on).length;
   const inv = `<section class="card invite">${KNIT}<div class="inv"><div><h2>${L.t.invite}</h2><p class="bigcode">${r.code}</p><button class="btn go small" data-a="share">${navigator.share ? L.t.share : L.t.copy}</button></div><div class="qrbox">${qrSvg()}<small>${L.t.scan}</small></div></div></section>`;
-  const games = `<section class="games"><h2>${app.isHost ? L.t.pickGame : esc(L.t.hostPicks(hostName()))}</h2>${['snowball', 'workshop', 'grinch'].map(g => `<button class="game g-${g}" data-a="pick" data-g="${g}" ${app.isHost ? '' : 'disabled'}>${ICON[g]}<span><b>${L.t.g[g][0]}</b><small>${L.t.g[g][1]}</small></span></button>`).join('')}</section>`;
+  const games = `<section class="games"><h2>${app.isHost ? L.t.pickGame : esc(L.t.hostPicks(hostName()))}</h2>${['snowball', 'workshop', 'grinch'].map(g => `<button class="game g-${g}" data-a="pick" data-g="${g}" ${app.isHost ? '' : 'disabled'}>${ICON[g]}<span><b>${L.t.g[g][0]}</b><small>${g === 'grinch' && n < 4 ? L.t.few : L.t.g[g][1]}</small></span></button>`).join('')}</section>`;
   const pl = `<section class="card">${KNIT}<h2>${L.t.players(n)}</h2>${people(r)}<p class="mut">${L.t.hatTip}</p></section>`;
   show('lobby', app.isHost ? inv + pl + (n === 1 ? `<p class="note">${L.t.alone}</p>` : '') + games + `<p class="note">${L.t.keepOpen}</p>` : pl + games + inv);
 }
 const PIC = {
   snowball: ['<circle cx="40" cy="44" r="24" fill="#dbe8fb" stroke="#8fafdf" stroke-width="3" stroke-dasharray="5 6"/><circle cx="52" cy="34" r="12" fill="#1b2a52"/><path d="M58 28 72 14m0 0-11 2m11-2-2 11" stroke="#d8293a" stroke-width="4" fill="none" stroke-linecap="round"/>', '<circle cx="24" cy="54" r="16" fill="#fff" stroke="#8fafdf" stroke-width="3"/><path d="M36 42 66 12" stroke="#d8293a" stroke-width="5" stroke-dasharray="7 7" stroke-linecap="round"/><circle cx="67" cy="13" r="7" fill="none" stroke="#d8293a" stroke-width="4"/>', '<ellipse cx="28" cy="56" rx="18" ry="15" fill="#fff" stroke="#8fafdf" stroke-width="3"/><circle cx="28" cy="32" r="12" fill="#fff" stroke="#8fafdf" stroke-width="3"/><circle cx="24" cy="30" r="1.800" fill="#33253a"/><circle cx="32" cy="30" r="1.800" fill="#33253a"/><path d="M28 33l10 3-10 1z" fill="#ff8a1f"/><path d="M62 24c-6-9-16 2 0 13 16-11 6-22 0-13z" fill="#d8293a"/>'],
-  workshop: ['<rect x="10" y="16" width="60" height="44" rx="6" fill="#fff8e6" stroke="#c98046" stroke-width="3"/><path d="M20 29h40M20 40h26" stroke="#1b2a52" stroke-width="5" stroke-linecap="round"/><path d="M20 52h40" stroke="#d8293a" stroke-width="4"/>', '<circle cx="26" cy="40" r="17" fill="#ffd9b8"/><ellipse cx="34" cy="46" rx="6" ry="7" fill="#7a2b2b"/><circle cx="30" cy="35" r="2" fill="#33253a"/><path d="M52 28q6 12 0 24M61 22q10 18 0 36M46 34q2 6 0 12" stroke="#d8293a" stroke-width="4" fill="none" stroke-linecap="round"/>', '<rect x="12" y="14" width="56" height="52" rx="8" fill="#17a398"/><circle cx="40" cy="42" r="17" fill="#0d5f59"/><circle cx="40" cy="37" r="17" fill="#e4364a"/>'],
+  workshop: ['<circle cx="26" cy="38" r="21" fill="#d8293a"/><circle cx="56" cy="38" r="21" fill="#2f8f57" opacity=".92"/><text x="26" y="49" text-anchor="middle" font-family="Lilita" font-size="30" fill="#fff">1</text>', `<rect x="2" y="2" width="76" height="72" rx="12" fill="#d8293a"/><svg x="8" y="8" width="64" height="60" viewBox="0 0 100 90">${SHOUT}</svg>`, `<rect x="2" y="2" width="76" height="72" rx="12" fill="#2f8f57"/><svg x="8" y="8" width="64" height="60" viewBox="0 0 100 90">${LISTEN}</svg>`],
   grinch: ['<path d="M40 8 60 38H52L68 66H12L28 38H20Z" fill="#23765b"/><circle cx="34" cy="34" r="4" fill="#e4364a"/><circle cx="46" cy="46" r="4" fill="#ffc93c"/><circle cx="28" cy="58" r="4" fill="#3c8df0"/>', '<path d="M40 8 60 38H52L68 66H12L28 38H20Z" fill="#23765b"/><path d="M40 8 60 38H52L68 66H40Z" fill="#9bd12f"/><path d="M40 4v68" stroke="#1b2a52" stroke-width="3" stroke-dasharray="4 5"/>', '<path d="M8 14h40a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H26L14 54V44H8a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5Z" fill="#fff" stroke="#8fafdf" stroke-width="3"/><text x="22" y="39" font-family="Lilita" font-size="26" fill="#d8293a">?</text><circle cx="58" cy="56" r="15" fill="#7cb342"/><circle cx="53" cy="54" r="2.500" fill="#a3122a"/><circle cx="63" cy="54" r="2.500" fill="#a3122a"/>'],
 };
 function howto(r) {
@@ -71,7 +72,7 @@ function result(r) {
   const s = r.res, win = s.winners.includes(pid), nm = id => esc(r.players.find(p => p.id === id)?.name || s.list?.find(p => p.id === id)?.name || '?'), hat = id => r.players.find(p => p.id === id)?.hat ?? s.list?.find(p => p.id === id)?.hat ?? 0; let h = '';
   const award = (t, x, f) => x ? `<div class="award">${faceImg(hat(x.id))}<small>${t}</small><b>${nm(x.id)}</b><span>${f(x.n)}</span></div>` : '';
   if (s.game === 'snowball') h = `<h2 class="xl t${s.win}">${s.win < 0 ? L.t.draw : L.t.teamWins(s.win ? L.t.blue : L.t.red)}</h2><div class="final"><b class="s0">${s.score[0]}</b><b class="s1">${s.score[1]}</b></div><div class="awards">${award(L.t.bestThrow, s.mvp, L.t.hits)}${award(L.t.bestHelp, s.helper, L.t.thaws)}</div><div class="teams">${s.teams.map((t, i) => `<ul class="s${i}">${t.map(p => `<li>${faceImg(p.hat)}<span>${esc(p.name)}${p.bot ? `<i>${L.t.elf}</i>` : ''}</span></li>`).join('')}</ul>`).join('')}</div>`;
-  if (s.game === 'workshop') h = `<h2 class="xl">${s.win ? L.t.won : L.t.lostW}</h2><p class="lead">${s.win ? '' : L.t.reached(s.level, s.levels)}</p><div class="stats"><span>${L.t.ordersDone(s.done)}</span><span>${L.t.ordersMissed(s.missed)}</span></div><div class="awards">${award(L.t.bestFixer, s.mvp, L.t.fixes)}</div>`;
+  if (s.game === 'workshop') h = `<h2 class="xl">${s.win ? L.t.won : L.t.lostW}</h2><p class="lead">${s.win ? '' : L.t.reached(s.level, s.levels)}</p><div class="stats"><span>${L.t.ordersDone(s.done)}</span><span>${L.t.heartsLeft(s.hearts)}</span></div>`;
   if (s.game === 'grinch') { const v = Object.entries(s.votes || {}), c = {}; v.forEach(([, b]) => c[b] = (c[b] || 0) + 1); h = `<h2 class="xl">${L.t[s.outcome === 'left' ? 'leftG' : s.outcome]}</h2><div class="who">${faceImg(0, 'xxl', 'grinch')}<p>${L.t.reveal}</p><b>${nm(s.grinch)}</b></div>${tree(s.items || [], { cls: 'mini' })}${v.length ? `<ul class="votes">${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([id, n]) => `<li>${faceImg(hat(id))}<b>${nm(id)}</b><span>${L.t.votesFor(n)}</span></li>`).join('')}</ul>` : ''}`; }
   show('result', `<section class="card">${KNIT}${h}${app.isHost ? `<button class="btn go" data-a="again">${L.t.again}</button><button class="btn ghost" data-a="lobby">${L.t.toLobby}</button>` : `<p class="mut">${esc(L.t.waitHost(hostName()))}</p>`}</section>`);
   if (r.res !== result.last) { result.last = r.res; setTimeout(() => sfx(win || (s.game === 'snowball' && s.win < 0) ? 'win' : 'lose'), 150); if (win) confetti(); }
@@ -89,6 +90,7 @@ function toast(t) { const d = document.createElement('div'); d.className = 'toas
 // ---------- messages from the host ----------
 function onMsg(m) {
   if (m.t === 'room') {
+    if (m.v > VERSION && sessionStorage.getItem('sd-v') !== '' + m.v) { sessionStorage.setItem('sd-v', m.v); location.reload(); return; }
     const was = app.room; app.room = m; if (m.lang !== L.lang) { setLang(m.lang); bar.sig = ''; }
     if (m.phase === 'game') { if (!app.ui || app.uiGame !== m.game) { closeGame(); root.hidden = true; root.innerHTML = ''; screen = 'game'; stage.hidden = false; document.body.classList.add('playing'); modal.hidden = true; app.ui = new UIS[m.game](stage, app); app.uiGame = m.game; } keepAwake(); }
     else { closeGame(); if (m.phase === 'lobby') { if (was && was.players.length < m.players.length) sfx('pick'); lobby(m); } if (m.phase === 'howto') { if (was?.phase !== 'howto') sfx('bell'); howto(m); } if (m.phase === 'result') result(m); }

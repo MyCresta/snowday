@@ -1,7 +1,7 @@
-import { L } from '../i18n.js';
-import { sfx, buzz } from '../audio.js';
-import { drawKid, drawSnowman, drawPine, drawWall, TEAM } from './art.js';
-import { moveCircle, SPEED, RANGE } from '../logic/snowball.js';
+import { L } from '../i18n.js?v=2';
+import { sfx, buzz } from '../audio.js?v=2';
+import { drawKid, drawSnowman, drawPine, drawWall, TEAM } from './art.js?v=2';
+import { moveCircle, SPEED, RANGE } from '../logic/snowball.js?v=2';
 const TAU = Math.PI * 2;
 
 export class SnowballUI {

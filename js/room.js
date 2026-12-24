@@ -1,7 +1,8 @@
 // The lobby and the running game. Lives on the host's phone; everybody else only sees what it sends.
-import { Snowball } from './logic/snowball.js';
-import { Workshop } from './logic/workshop.js';
-import { Grinch } from './logic/grinch.js';
+import { Snowball } from './logic/snowball.js?v=2';
+import { Workshop } from './logic/workshop.js?v=2';
+import { Grinch } from './logic/grinch.js?v=2';
+import { VERSION } from './config.js?v=2';
 export const HATS = 12;
 export const MINS = { snowball: 1, workshop: 1, grinch: 1 };
 export const MAX = 16;
@@ -15,7 +16,7 @@ export class Room {
   }
   online() { return [...this.players.values()].filter(p => p.online); }
   roomMsg() {
-    return { t: 'room', rv: this.rv || 0, code: this.code, phase: this.phase, game: this.game, lang: this.lang, host: this.host, ready: [...this.ready], res: this.res,
+    return { t: 'room', v: VERSION, rv: this.rv || 0, code: this.code, phase: this.phase, game: this.game, lang: this.lang, host: this.host, ready: [...this.ready], res: this.res,
       players: [...this.players.values()].filter(p => p.online || this.now - p.seen < 60).map(p => ({ id: p.id, name: p.name, hat: p.hat, on: p.online, stars: p.stars })) };
   }
   sync() {

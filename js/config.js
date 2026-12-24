@@ -9,4 +9,5 @@ export const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun
 export const RELAY = local && q.get('relay') ? { url: q.get('relay'), key: 'test' }
   : local && q.get('peer') ? null
   : { url: 'wss://rawwfinasnhmptxxuccf.supabase.co/realtime/v1', key: 'sb_publishable_-2ElCSVWG6STeSWGX5gJSA_ijL0_gWf' };
+export const VERSION = 2;   // raise together with the ?v= in the imports when the games change
 export const FORCE = q.get('net');   // "p2p" or "relay", for testing

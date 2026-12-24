@@ -1,6 +1,6 @@
 // Connections between the phones. The host's phone is the centre of a star.
-import { PEER, ICE, RELAY, FORCE } from './config.js';
-import { RealtimeClient } from '../vendor/realtime.mjs';
+import { PEER, ICE, RELAY, FORCE } from './config.js?v=2';
+import { RealtimeClient } from '../vendor/realtime.mjs?v=2';
 const ID = code => 'snowday-mc-' + code.toLowerCase();
 const now = () => performance.now();
 const useP2P = FORCE !== 'relay', useRelay = RELAY && FORCE !== 'p2p';
